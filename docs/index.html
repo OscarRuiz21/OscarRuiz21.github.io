@@ -1,59 +1,362 @@
 <!DOCTYPE html>
-<html lang="en" >
-
-<head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
-    
-    <title>Oscar-Ru: Personal Page</title>
-
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="assets/style.css">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oscar Ruiz Hurtado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,700;0,800;1,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal site in Oscar's banner colours, with h1sort's one-screen editorial structure
+   IDEA   a lab bench for distributed systems: a live panel cycles through his own subjects (anonymous FL, Raft, sagas)
+   PICTURE the simulation panel beside a huge name; a cursor glow and dot grid keep the ground alive
+   COLOUR charcoal #141518, graphite #1d1e22, white ink, signal orange #f28a1e, failure red #e5484d (fixed palette)
+   TYPE   Montserrat 800 + 300 italic for the name, Inter text, JetBrains Mono labels (from his reference)
+   LAYOUT first screen: bar, name+panel, six index cards, link row; sections below; phone stacks name, panel, cards */
+:root{color-scheme:dark;--bg:#141518;--panel:#1d1e22;--line:#2e2f35;--ink:#f4f2ef;--mute:#a19e9a;--acc:#f28a1e;--acc2:#ffb15c;--mono:"JetBrains Mono",ui-monospace,monospace;--mx:70%;--my:20%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(600px circle at var(--mx) var(--my),rgba(242,138,30,.13),transparent 60%),radial-gradient(circle,#2a2b31 1px,transparent 1.2px) 0 0/22px 22px}
+main,header,footer,nav{position:relative;z-index:1}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+html[data-lang=en] .es,html[data-lang=es] .en{display:none}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:56px;border-bottom:1px solid #4a4b52}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:auto}
+.logo i{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.logo i b{width:3px;background:var(--acc);display:block}
+.clock{color:var(--mute);font-variant-numeric:tabular-nums}
+.lang{display:flex;border:1px solid var(--line)}
+.lang button{all:unset;cursor:pointer;padding:6px 11px;font:500 13px var(--mono);color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--acc);color:#141518}
+.lang button:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
+.first{display:grid;grid-template-rows:1fr auto auto;min-height:calc(100svh - 56px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(28px,5vw,56px)}
+.pill{display:inline-block;background:var(--acc);color:#141518;padding:6px 12px;font-weight:500}
+h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(48px,6.3vw,100px);line-height:.95;letter-spacing:-.035em;margin:22px 0 22px}
+h1 span{display:block;font-weight:300;font-style:italic;letter-spacing:-.03em}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#d8d5d1;max-width:34em;margin:0}
+.lead b{color:var(--ink);font-weight:600}
+.rot{display:inline-block;color:var(--acc);border-bottom:2px solid rgba(242,138,30,.45);transition:opacity .35s,transform .35s}
+.rot.out{opacity:0;transform:translateY(6px)}
+.sim{position:relative;border:1px solid #3a3b42;background:color-mix(in srgb,var(--panel) 85%,transparent);aspect-ratio:4/3;min-height:300px}
+.sim canvas{position:absolute;inset:34px 0 0 0;height:calc(100% - 34px)!important;width:100%;height:100%}
+.sim .h,.sim .f{position:absolute;left:16px;right:16px;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.sim .h{top:46px;color:#d8d5d1}.sim .f{bottom:12px}
+.sim .f .met{color:var(--acc);font-variant-numeric:tabular-nums;text-align:right}
+.sim .dots{position:absolute;right:16px;top:9px;display:flex;gap:6px}
+.sim .dots button{all:unset;cursor:pointer;width:10px;height:10px;border:1px solid var(--acc)}
+.sim .dots button[aria-pressed=true]{background:var(--acc)}
+.sim .dots button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.idx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #4a4b52}
+.idx a{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px;border-left:1px solid var(--line);text-decoration:none;transition:background .2s}
+.idx a:first-child{border-left:0;padding-left:0}
+.idx a:hover,.idx a:focus-visible{background:rgba(242,138,30,.07);outline:none}
+.idx .n{color:var(--mute)}
+.idx b{font-family:Montserrat;font-size:clamp(20px,1.9vw,26px);letter-spacing:-.02em}
+.idx span.d{color:var(--mute);font-size:14px;line-height:1.45}
+.idx .ar{color:var(--acc);margin-top:auto;padding-top:8px;transition:transform .2s}
+.idx a:hover .ar{transform:translateX(6px)}
+.links{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;padding:14px 0 20px;border-top:1px solid var(--line)}
+.links a{text-decoration:none;color:#d8d5d1}.links a:hover{color:var(--acc)}
+section{padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,64px);align-items:start}
+h2{font-family:Montserrat;font-weight:800;font-size:clamp(34px,4.4vw,56px);line-height:1;letter-spacing:-.03em;margin:10px 0 0;text-wrap:balance}
+h3{font-family:Montserrat;font-weight:700;font-size:20px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 14px;max-width:66ch}
+.big{font-size:clamp(19px,1.7vw,22px);line-height:1.5;color:#dedbd7}
+.rows{border-top:1px solid var(--line);margin-top:22px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row .k{color:var(--acc)}
+.row p{color:var(--mute);margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+.facts div{border-top:2px solid var(--acc);padding-top:10px}
+.facts b{display:block;font-family:Montserrat;font-weight:800;font-size:clamp(28px,3.4vw,42px);line-height:1.1;white-space:nowrap}
+.facts span{color:var(--mute);font-size:14px}
+.cite{border-left:3px solid var(--acc);padding:6px 0 6px 16px;color:#d8d5d1}
+.cite a{color:var(--acc2);overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid #4a4b52;text-decoration:none;font-weight:500}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#141518}
+.btn:hover{border-color:var(--acc)}
+.btn:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.tl .row{grid-template-columns:max-content minmax(0,1fr)}
+.tl .k{white-space:nowrap;font-variant-numeric:tabular-nums;min-width:9.5em}
+.cbox{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+footer{border-top:1px solid var(--line);padding-block:22px;color:var(--mute);font-size:14px}
+@media(max-width:1000px){.idx{grid-template-columns:repeat(3,minmax(0,1fr))}.idx a:nth-child(4){border-left:0;padding-left:0}.idx a:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(max-width:860px){.hero,.sh{grid-template-columns:minmax(0,1fr)}.first{min-height:0}}
+@media(max-width:600px){.clock{display:none}.idx{grid-template-columns:minmax(0,1fr)}.idx a{border-left:0;padding-left:0;border-top:1px solid var(--line)}.idx a:first-child{border-top:0}.row,.tl .row{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mk{font-weight:300;font-style:italic;letter-spacing:-.02em;padding:0 .08em;background:linear-gradient(rgba(242,138,30,.55),rgba(242,138,30,.55)) no-repeat 0 88%/0% 38%;transition:background-size .9s .25s cubic-bezier(.2,.7,.2,1)}
+.in .mk,html:not(.js) .mk{background-size:100% 38%}
+html.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+.chrome{position:absolute;left:0;right:0;top:0;height:34px;border-bottom:1px solid #3a3b42;display:flex;align-items:center;gap:7px;padding:0 14px;background:#232429}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#4a4b52}
+.chrome i:first-child{background:#e5484d}.chrome i:nth-child(2){background:#f28a1e}.chrome i:nth-child(3){background:#7a7b82}
+.chrome span{margin-left:10px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){html.js .rv{opacity:1;transform:none;transition:none}.mk{transition:none;background-size:100% 38%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rot,.idx a,.idx .ar{transition:none}}
+</style>
 </head>
-
 <body>
-    <div class="container">
-    <div class="col-xs-12">
-            <div class="text-center" style="padding-top: 30px; padding-bottom: 30px;">
-                <img class="backdrop linktree">
-                <h2 style="color: #ffffff; padding-top: 20px;">Oscar Ru Dev</h2>
-                <h3 style="color: #ffffff; padding-top: 10px;">¡Bienvenido!</h3>
-            </div>
+<nav><div class="wrap">
+  <a class="logo mono" href="#top"><i><b style="height:5px"></b><b style="height:9px"></b><b style="height:14px"></b></i>oscar ruiz hurtado</a>
+  <span class="clock mono" id="clock">CDMX</span>
+  <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-es" aria-pressed="false">ES</button></div>
+</div></nav>
+
+<main id="top">
+<div class="wrap first">
+  <div class="hero">
+    <div>
+      <span class="pill mono"><span class="en">Backend · Distributed systems · AI agents</span><span class="es">Backend · Sistemas distribuidos · Agentes de IA</span></span>
+      <h1>Oscar<span>Ruiz Hurtado</span></h1>
+      <p class="lead"><b><span class="en">Software engineer, researcher, professor and co-founder of J3L.</span><span class="es">Ingeniero de software, investigador, profesor y cofundador de J3L.</span></b> <span class="en">I build</span><span class="es">Construyo</span> <span class="rot" id="rot"></span><span class="en">, from Mexico City.</span><span class="es">, desde la CDMX.</span></p>
     </div>
+    <div class="sim" id="simbox">
+      <div class="chrome mono"><i></i><i></i><i></i><span>bench.oscar · live</span></div>
+      <canvas id="sim" role="img" aria-label="Live simulation of distributed systems: anonymous agent authorization, anonymous federated learning, an agent software factory, Raft leader election and a banking saga"></canvas>
+      <div class="h mono"><span id="s-title">Simulating…</span><span id="s-n">n = 6</span></div>
+      <div class="dots" id="s-dots"></div>
+      <div class="f mono"><span id="s-name"></span><span class="met" id="s-met"></span></div>
     </div>
+  </div>
+  <nav class="idx" aria-label="Sections" style="position:static;background:none;backdrop-filter:none">
+    <a href="#building"><span class="n mono">01</span><b><span class="en">Building</span><span class="es">Construyo</span></b><span class="d"><span class="en">Software that moves money, built to last.</span><span class="es">Software que mueve dinero, hecho para durar.</span></span><span class="ar">→</span></a>
+    <a href="#j3l"><span class="n mono">02</span><b>J3L</b><span class="d"><span class="en">The company I co-founded, with agents on the team.</span><span class="es">La empresa que cofundé, con agentes en el equipo.</span></span><span class="ar">→</span></a>
+    <a href="#research"><span class="n mono">03</span><b><span class="en">Research</span><span class="es">Investigo</span></b><span class="d"><span class="en">Agents that prove permission, not identity.</span><span class="es">Agentes que prueban permiso, no identidad.</span></span><span class="ar">→</span></a>
+    <a href="#teaching"><span class="n mono">04</span><b><span class="en">Teaching</span><span class="es">Enseño</span></b><span class="d"><span class="en">Distributed systems with a bank that actually runs.</span><span class="es">Sistemas distribuidos con un banco que sí corre.</span></span><span class="ar">→</span></a>
+    <a href="#talking"><span class="n mono">05</span><b><span class="en">Talking</span><span class="es">Presento</span></b><span class="d"><span class="en">Papers, schools and workshops.</span><span class="es">Artículos, escuelas y talleres.</span></span><span class="ar">→</span></a>
+    <a href="#cv"><span class="n mono">06</span><b>CV</b><span class="d"><span class="en">Mechatronics in Germany, banking in CDMX.</span><span class="es">Mecatrónica en Alemania, banca en CDMX.</span></span><span class="ar">→</span></a>
+  </nav>
+  <div class="links mono">
+    <span style="display:flex;gap:24px;flex-wrap:wrap"><a href="https://github.com/OscarRuiz21">GitHub</a><a href="https://www.linkedin.com/in/oscarruizhu/">LinkedIn</a><a href="https://doi.org/10.1007/978-3-032-44191-1_35">Springer</a></span>
+    <a href="#contact">oscar.ruizhu@gmail.com</a>
+  </div>
+</div>
 
-
-    <div class="container">
-    <div class="col-xs-12">
-            <div class="text-center">
-                <div style="padding-bottom: 30px;">
-                    <button onclick="location.href='https://wa.me/525531450903?text=Hola%20Oscar,%20te%20estaba%20buscando%20a%20ver%20si%20me%20puedes%20ayudar%20😊'" type="button" class="btn btn-outline-light shake" style="width: 80%; padding-top:10px; padding-bottom:10px; font-weight: 800;">Escribeme por Whats</button>
-                </div>
-                <div style="padding-bottom: 30px;">
-                    <button onclick="location.href='http://luimars.com'" type="button" class="btn btn-outline-light" style="width: 80%; padding-top:10px; padding-bottom:10px; font-weight: 600;">Soy Admin en LuiMar's</button>
-                </div>
-                <div style="padding-bottom: 30px;">
-                    <button onclick="location.href='https://www.linkedin.com/in/oscarruizhu/'" type="button" class="btn btn-outline-light" style="width: 80%; padding-top:10px; padding-bottom:10px; font-weight: 600;">Conecta en mi perfil de LinkedIn</button>
-                </div>
-                <div style="padding-bottom: 30px;">
-                    <button onclick="location.href='https://www.instagram.com/oscar_ruhu/'" type="button" class="btn btn-outline-light" style="width: 80%; padding-top:10px; padding-bottom:10px; font-weight: 600;">Visitame en Instagram</button>
-                </div>
-                <div style="padding-bottom: 30px;">
-                    <button onclick="location.href='https://github.com/OscarRuiz21/'" type="button" class="btn btn-outline-light" style="width: 80%; padding-top:10px; padding-bottom:10px; font-weight: 600;">Mira mis proyectos en GitHub</button>
-                </div>
-            </div>
+<section id="building"><div class="wrap sh">
+  <div><span class="mono" style="color:var(--acc)">01</span><h2><span class="en">Software that moves <em class="mk">money</em></span><span class="es">Software que mueve <em class="mk">dinero</em></span></h2></div>
+  <div>
+    <p class="big"><span class="en">Most of my week goes into banking systems: designing them, building them and seeing them through to production, where a mistake costs real money.</span><span class="es">Casi toda mi semana se va en sistemas bancarios: diseñarlos, construirlos y llevarlos hasta producción, donde un error cuesta dinero de verdad.</span></p>
+    <div class="rows">
+      <div class="row"><span class="k mono"><span class="en">Secure by default</span><span class="es">Seguro desde el inicio</span></span><p><span class="en">In banking, security and quality aren't a final check. I try to make them part of how the team writes code every day.</span><span class="es">En la banca, la seguridad y la calidad no son una revisión al final. Busco que sean parte de cómo el equipo escribe código todos los días.</span></p></div>
+      <div class="row"><span class="k mono"><span class="en">Agents, with a reviewer</span><span class="es">Agentes, con revisor</span></span><p><span class="en">I use AI agents to move faster, but nothing they produce ships without checks and a person who understands it.</span><span class="es">Uso agentes de IA para avanzar más rápido, pero nada de lo que producen sale sin revisiones y sin alguien que lo entienda.</span></p></div>
+      <div class="row"><span class="k mono"><span class="en">How I build</span><span class="es">Cómo construyo</span></span><p><span class="en">Whatever the problem asks for: Java and Spring, Python, Kafka, PostgreSQL, Docker and Kubernetes on AWS, plus LLMs, MCP and Spring AI when an agent fits. Clear domain boundaries first, tools second.</span><span class="es">Lo que el problema pida: Java y Spring, Python, Kafka, PostgreSQL, Docker y Kubernetes en AWS, y LLMs, MCP y Spring AI cuando un agente encaja. Primero fronteras de dominio claras, luego las herramientas.</span></p></div>
     </div>
+  </div>
+</div></section>
+
+<section id="j3l"><div class="wrap sh">
+  <div><span class="mono" style="color:var(--acc)">02</span><h2><span class="en">A company with <em class="mk">agents</em> on the team</span><span class="es">Una empresa con <em class="mk">agentes</em> en el equipo</span></h2><p style="color:var(--mute);margin-top:16px"><span class="en">J3L · co-founder · since 2018</span><span class="es">J3L · cofundador · desde 2018</span></p></div>
+  <div>
+    <p class="big"><span class="en">J3L is the software consultancy and factory I co-founded. It started with client projects and became the place where I test how a small team can build like a big one.</span><span class="es">J3L es la consultora y fábrica de software que cofundé. Empezó con proyectos para clientes y se volvió el lugar donde pruebo cómo un equipo chico puede construir como uno grande.</span></p>
+    <div class="rows">
+      <div class="row"><span class="k mono"><span class="en">For clients</span><span class="es">Para clientes</span></span><p><span class="en">Products that solve one concrete problem: an AI assistant that took the repetitive reporting off a team's plate, a loyalty platform wired into a restaurant chain's point of sale.</span><span class="es">Productos que resuelven un problema concreto: un asistente con IA que le quitó a un equipo el reporteo repetitivo, una plataforma de lealtad conectada al punto de venta de una cadena de restaurantes.</span></p></div>
+      <div class="row"><span class="k mono"><span class="en">How we work</span><span class="es">Cómo trabajamos</span></span><p><span class="en">Every task is a GitHub issue. An agent claims it, works it in isolation and opens a pull request; automated checks and a person decide whether it ships.</span><span class="es">Cada tarea es un issue en GitHub. Un agente lo toma, lo trabaja aislado y abre un pull request; las revisiones automáticas y una persona deciden si sale.</span></p></div>
+      <div class="row"><span class="k mono"><span class="en">What I'm after</span><span class="es">Lo que busco</span></span><p><span class="en">Speed without losing judgment. The agents write; people still choose what to build and what to throw away.</span><span class="es">Velocidad sin perder criterio. Los agentes escriben; las personas siguen eligiendo qué construir y qué tirar.</span></p></div>
     </div>
+    <div class="facts">
+      <div><b>2018</b><span class="en">founded</span><span class="es">fundada</span></div>
+      <div><b>1 → 1</b><span class="en">one issue, one pull request</span><span class="es">un issue, un pull request</span></div>
+      <div><b>100%</b><span class="en">reviewed by a person</span><span class="es">revisado por una persona</span></div>
+    </div>
+    <p style="color:var(--mute)"><span class="en">The third simulation in the panel above is this workflow.</span><span class="es">La tercera simulación del panel de arriba es este flujo.</span></p>
+  </div>
+</div></section>
 
-        <div class="text-center">
-            <a href="https://codepen.io/nightcl4w/pen/dEjreJ" style="color: #34312f;" target="_blank">Creado por Oscar Ruiz</a>
-        </div>
+<section id="research"><div class="wrap sh">
+  <div><span class="mono" style="color:var(--acc)">03</span><h2><span class="en"><em class="mk">Who</em> is behind this agent?</span><span class="es">¿<em class="mk">Quién</em> está detrás de este agente?</span></h2></div>
+  <div>
+    <p class="big"><span class="en">An agent that pays, books or files something for you has to prove to the service that it's allowed to, and someone has to answer if it misbehaves. Today the easy way to get both is to reveal who you are. I'd rather not.</span><span class="es">Un agente que paga, agenda o tramita algo por ti tiene que demostrarle al servicio que tiene permiso, y alguien tiene que responder si se porta mal. Hoy la forma fácil de lograr las dos cosas es revelar quién eres. Prefiero que no.</span></p>
+    <div class="rows">
+      <div class="row"><span class="k mono"><span class="en">Next · PhD proposal</span><span class="es">Lo que sigue · doctorado</span></span><p><span class="en">At UNAM I'm working on anonymous authorization for AI agents: a permit with limited scope that the agent can prove, that can be revoked if abused, and that never names the person behind it. The agent itself can leak what it knows, so the design assumes it will. First simulation in the panel above.</span><span class="es">En la UNAM trabajo en autorización anónima para agentes de IA: un permiso con alcance limitado que el agente puede demostrar, que se puede revocar si abusa y que nunca nombra a la persona detrás. El propio agente puede filtrar lo que sabe, así que el diseño parte de que lo hará. Es la primera simulación del panel de arriba.</span></p></div>
+      <div class="row"><span class="k mono"><span class="en">Where it started · M.Sc.</span><span class="es">De dónde viene · maestría</span></span><p><span class="en">PBS-FL lets banks train one credit-risk model without the server learning who sent each update, and every bank can still check its update made it in. Partially blind credentials, one anonymous identifier per round, Hyperledger Fabric underneath. Second simulation in the panel.</span><span class="es">PBS-FL deja que varios bancos entrenen un modelo de riesgo crediticio sin que el servidor sepa quién mandó cada actualización, y aun así cada banco comprueba que la suya entró. Credenciales parcialmente ciegas, un identificador anónimo por ronda y Hyperledger Fabric debajo. Segunda simulación del panel.</span></p></div>
+    </div>
+    <div class="facts">
+      <div><b>2</b><span class="en">credit-risk datasets</span><span class="es">datasets de riesgo crediticio</span></div>
+      <div><b>0</b><span class="en">accuracy lost</span><span class="es">precisión perdida</span></div>
+      <div><b>&lt;1 ms</b><span class="en">to build the Tally Hash</span><span class="es">para generar el Tally Hash</span></div>
+    </div>
+    <p class="cite">Aldeco-Pérez, R., <b>Ruiz Hurtado, O.M.</b> (2027). <em>PBS-FL: Anonymous Federated Learning with Verifiable Update Inclusion.</em> MICAI 2026 Workshops, LNCS/LNAI 17166, Springer. <a href="https://doi.org/10.1007/978-3-032-44191-1_35">doi:10.1007/978-3-032-44191-1_35</a></p>
+  </div>
+</div></section>
 
+<section id="teaching"><div class="wrap sh">
+  <div><span class="mono" style="color:var(--acc)">04</span><h2><span class="en">A bank you can <em class="mk">break</em></span><span class="es">Un banco para <em class="mk">romper</em></span></h2></div>
+  <div>
+    <p class="big"><span class="en">At UNAM's Faculty of Engineering my courses share one running case: Mexi Banco, a small bank with accounts, transfers and SPEI that students run with Docker and Kubernetes. Every new idea lands on that same bank.</span><span class="es">En la Facultad de Ingeniería de la UNAM mis cursos comparten un mismo caso: Mexi Banco, un banco pequeño con cuentas, transferencias y SPEI que los alumnos levantan con Docker y Kubernetes. Cada tema nuevo cae sobre ese mismo banco.</span></p>
+    <div class="rows">
+      <div class="row"><span class="k mono"><span class="en">Distributed Systems</span><span class="es">Sistemas Distribuidos</span></span><p><span class="en">Communication, coordination and failure, explained with animated diagrams like the ones in the panel.</span><span class="es">Comunicación, coordinación y fallas, explicadas con diagramas animados como los del panel.</span></p></div>
+      <div class="row"><span class="k mono"><span class="en">OOP Models</span><span class="es">Modelos de POO</span></span><p><span class="en">Object-oriented design in Java, practised in labs.</span><span class="es">Diseño orientado a objetos en Java, practicado en laboratorios.</span></p></div>
+    </div>
+  </div>
+</div></section>
 
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
-    <!-- This pre-lander was created by Brandon Nilsson -->
-    <!-- You're welcome to edit, reproduce and change this template as long as original contributation stays present on the website at all times.  -->
+<section id="talking"><div class="wrap sh">
+  <div><span class="mono" style="color:var(--acc)">05</span><h2><span class="en">On <em class="mk">record</em></span><span class="es">En el <em class="mk">registro</em></span></h2></div>
+  <div class="rows tl" style="margin-top:0">
+    <div class="row"><span class="k mono">Nov 2026</span><div><h3>BeMoSys · MICAI 2026</h3><p><span class="en">Workshop on ML systems, federated learning and MLOps, Tec de Monterrey Chihuahua. PBS-FL accepted and published by Springer.</span><span class="es">Taller de sistemas de ML, aprendizaje federado y MLOps, Tec de Monterrey Chihuahua. PBS-FL aceptado y publicado por Springer.</span></p></div></div>
+    <div class="row"><span class="k mono">2026</span><div><h3><span class="en">Red Ciberlac Cybersecurity School</span><span class="es">Escuela de Ciberseguridad Red Ciberlac</span></h3><p><span class="en">Florianópolis, Brazil. Ten days with students from 22 universities; I presented the thesis and brought back the critiques that shaped the defense.</span><span class="es">Florianópolis, Brasil. Diez días con estudiantes de 22 universidades; presenté la tesis y regresé con las críticas que me ayudaron a prepararme para la defensa.</span></p></div></div>
+  </div>
+</div></section>
+
+<section id="cv"><div class="wrap sh">
+  <div><span class="mono" style="color:var(--acc)">06</span><h2><span class="en">The <em class="mk">long</em> way round</span><span class="es">El camino <em class="mk">largo</em></span></h2><p style="color:var(--mute);margin-top:16px"><span class="en">I started in mechatronics, wrote my bachelor thesis on machine learning at Bosch in Germany, and moved toward software one pipeline at a time.</span><span class="es">Empecé en mecatrónica, hice mi tesis de licenciatura sobre machine learning en Bosch, en Alemania, y me fui acercando al software un pipeline a la vez.</span></p></div>
+  <div class="rows tl" style="margin-top:0">
+    <div class="row"><span class="k mono">2025 – <span class="en">now</span><span class="es">hoy</span></span><div><h3>Senior Software Engineer · HSBC</h3></div></div>
+    <div class="row"><span class="k mono">2026 – <span class="en">now</span><span class="es">hoy</span></span><div><h3><span class="en">Professor · Faculty of Engineering, UNAM</span><span class="es">Profesor · Facultad de Ingeniería, UNAM</span></h3></div></div>
+    <div class="row"><span class="k mono">2018 – <span class="en">now</span><span class="es">hoy</span></span><div><h3><span class="en">Co-founder &amp; Software Architect · J3L</span><span class="es">Cofundador y arquitecto de software · J3L</span></h3></div></div>
+    <div class="row"><span class="k mono">2024 – <span class="en">now</span><span class="es">hoy</span></span><div><h3>Assistant Research Fellow · IIMAS, UNAM</h3></div></div>
+    <div class="row"><span class="k mono">2024 – 2026</span><div><h3>M.Sc. Computer Science &amp; Engineering · UNAM</h3></div></div>
+    <div class="row"><span class="k mono">2023 – 2025</span><div><h3>Software DevOps Engineer · ZF Group</h3><p><span class="en">Release pipeline rebuilt in Jenkins; firmware delivery time cut in half.</span><span class="es">Pipeline de liberación rehecho en Jenkins; tiempo de entrega de firmware a la mitad.</span></p></div></div>
+    <div class="row"><span class="k mono">2022 – 2023</span><div><h3><span class="en">Bachelor thesis · Bosch, Germany</span><span class="es">Tesis de licenciatura · Bosch, Alemania</span></h3></div></div>
+    <div class="row"><span class="k mono">2017 – 2023</span><div><h3><span class="en">B.Sc. Mechatronics · Tec de Monterrey &amp; HS Zittau/Görlitz</span><span class="es">Ing. Mecatrónica · Tec de Monterrey y HS Zittau/Görlitz</span></h3><p><span class="en">Double degree with a DAAD scholarship. AWS Solutions Architect. Spanish, English, German.</span><span class="es">Doble titulación con beca DAAD. AWS Solutions Architect. Español, inglés, alemán.</span></p></div></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap sh">
+  <div><span class="mono" style="color:var(--acc)">07</span><h2><span class="en">Say <em class="mk">hi</em></span><span class="es"><em class="mk">Escríbeme</em></span></h2></div>
+  <div>
+    <p class="big"><span class="en">Happy to talk about agents, banking architecture, federated learning or teaching. Email is fastest.</span><span class="es">Con gusto platico de agentes, arquitectura bancaria, aprendizaje federado o docencia. Por correo respondo más rápido.</span></p>
+    <div class="cbox">
+      <a class="btn pri" href="mailto:oscar.ruizhu@gmail.com">oscar.ruizhu@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/oscarruizhu/">LinkedIn</a>
+      <a class="btn" href="https://github.com/OscarRuiz21">GitHub</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap mono" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Oscar Ruiz Hurtado</span><span><span class="en">Mexico City</span><span class="es">Ciudad de México</span></span></div></footer>
+
+<script>
+{
+const root=document.documentElement,$=id=>document.getElementById(id);
+root.classList.add('js');
+document.querySelectorAll('section .sh>div,.row,.facts div').forEach(e=>e.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const es=()=>root.dataset.lang==='es';
+const ROT={en:['banking systems','agents that review their own code','agents that act for you without naming you','classes on how systems fail','a company where agents are part of the team'],es:['sistemas bancarios','agentes que revisan su propio código','agentes que actúan por ti sin nombrarte','clases sobre cómo fallan los sistemas','una empresa donde los agentes son parte del equipo']};
+let ri=0;
+const rotEl=$('rot');
+const showRot=()=>{rotEl.textContent=ROT[root.dataset.lang][ri%5]};
+if(!still)setInterval(()=>{rotEl.classList.add('out');setTimeout(()=>{ri++;showRot();rotEl.classList.remove('out')},350)},2800);
+const tick=()=>{try{$('clock').textContent='CDMX '+new Date().toLocaleTimeString('en-GB',{timeZone:'America/Mexico_City',hour:'2-digit',minute:'2-digit'})}catch(e){}};
+tick();setInterval(tick,20000);
+if(!still)addEventListener('pointermove',e=>{root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px')},{passive:true});
+
+/* simulation bench */
+const cv=$('sim'),g=cv.getContext('2d');
+const O='#f28a1e',INK='#f4f2ef',MUT='#6d6b70',RED='#e5484d',PAN='#1d1e22';
+let W=0,H=0;
+const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};
+const ring=(n,R,cx=W/2,cy=H/2+4)=>[...Array(n)].map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return{x:cx+R*Math.cos(a),y:cy+R*Math.sin(a)}});
+const circ=(x,y,r,fill,stroke,lw=1.5)=>{g.beginPath();g.arc(x,y,r,0,7);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}};
+const txt=(s,x,y,c=INK,a='center',f='500 12px "JetBrains Mono",monospace')=>{g.font=f;g.textAlign=a;g.fillStyle=c;g.fillText(s,x,y)};
+const line=(a,b,c,dash=[])=>{g.setLineDash(dash);g.strokeStyle=c;g.lineWidth=1.2;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.setLineDash([])};
+let msgs=[];
+const send=(a,b,col,lab,sp,done)=>msgs.push({a,b,t:0,col,lab,sp:sp||1.1,done});
+const flyMsgs=dt=>{for(const m of msgs){m.t+=dt*m.sp;if(m.t>=1&&m.done){m.done(m);m.done=null}}msgs=msgs.filter(m=>m.t<1)};
+const drawMsgs=()=>{for(const m of msgs){const x=m.a.x+(m.b.x-m.a.x)*m.t,y=m.a.y+(m.b.y-m.a.y)*m.t;const c=typeof m.col==='function'?m.col(x,y):m.col;circ(x,y,4.5,c);if(m.lab){const l=typeof m.lab==='function'?m.lab(x,y):m.lab;txt(l,x,y-10,c)}}};
+
+const FL={n:6,init(){this.round=14;this.got=0;this.q=[];this.cool=0},
+  geo(){const R=Math.min(W,H)*.34;return{R,M:R*.48,C:{x:W/2,y:H/2+4},N:ring(6,R)}},
+  step(dt){const{R,M,C,N}=this.geo();this.cool-=dt;
+    if(this.cool<=0&&this.got+msgs.length<6){if(!this.q.length)this.q=[0,1,2,3,4,5].sort(()=>Math.random()-.5);const i=this.q.pop(),a=N[i],k=1-30/R,b={x:a.x+(C.x-a.x)*k,y:a.y+(C.y-a.y)*k};
+      const anon=(x,y)=>Math.hypot(x-C.x,y-C.y)<M;send(a,b,(x,y)=>anon(x,y)?O:INK,(x,y)=>anon(x,y)?'?':'B'+(i+1),.6,()=>{if(++this.got===6){this.got=0;this.round++}});this.cool=.45}},
+  draw(){const{M,C,N}=this.geo();for(const p of N)line(p,C,'#3a3b42',[3,5]);g.setLineDash([2,6]);circ(C.x,C.y,M,null,O);g.setLineDash([]);
+    g.fillStyle='#2a2b30';g.strokeStyle=O;g.lineWidth=1.5;g.beginPath();g.roundRect(C.x-38,C.y-16,76,32,6);g.fill();g.stroke();txt('ledger',C.x,C.y+4);
+    N.forEach((p,i)=>{circ(p.x,p.y,15,'#2a2b30',INK);txt('B'+(i+1),p.x,p.y+4)});if(W>380)txt(es()?'anonimato':'anonymity',C.x+M+8,C.y+4,O,'left')},
+  name(){return es()?'aprendizaje federado · anónimo':'federated learning · anonymous'},
+  met(){return(es()?'ronda ':'round ')+this.round+' · '+this.got+'/6'}};
+
+const RAFT={n:5,init(){this.term=6;this.lead=0;this.down=-1;this.cand=-1;this.ph='lead';this.t=0;this.hb=0;this.votes=0},
+  geo(){return ring(5,Math.min(W,H)*.33)},
+  step(dt){const N=this.geo();this.t+=dt;
+    if(this.ph==='lead'){this.hb-=dt;if(this.hb<=0){N.forEach((p,i)=>{if(i!==this.lead&&i!==this.down)send(N[this.lead],p,O,null,1.4)});this.hb=.9}
+      if(this.t>4.2){this.down=this.lead;this.lead=-1;this.ph='wait';this.t=0}}
+    else if(this.ph==='wait'&&this.t>1.2){const alive=[0,1,2,3,4].filter(i=>i!==this.down);this.cand=alive[Math.floor(Math.random()*alive.length)];this.ph='vote';this.t=0;this.term++;this.votes=1;
+      alive.forEach(i=>{if(i!==this.cand)send(N[this.cand],N[i],INK,null,1.3,m=>send(m.b,N[this.cand],O,'✓',1.3,()=>{if(++this.votes===3&&this.ph==='vote'){this.lead=this.cand;this.cand=-1;this.ph='lead';this.t=0;this.hb=0}}))})}
+    if(this.ph==='lead'&&this.t>2&&this.down>=0)this.down=-1},
+  draw(){const N=this.geo();for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)line(N[i],N[j],'#2c2d33');
+    N.forEach((p,i)=>{const L=i===this.lead,Cd=i===this.cand,D=i===this.down;circ(p.x,p.y,18,L?O:'#2a2b30',D?'#4a4b52':(Cd?O:INK),Cd?3:1.5);
+      txt(D?'×':('S'+(i+1)),p.x,p.y+4,L?'#141518':(D?MUT:INK));txt(L?(es()?'líder':'leader'):Cd?(es()?'candidato':'candidate'):D?(es()?'caído':'down'):'',p.x,p.y+34,L||Cd?O:MUT)})},
+  name(){return es()?'raft · elección de líder':'raft · leader election'},
+  met(){return(es()?'término ':'term ')+this.term}};
+
+const SAGA={n:4,init(){this.ok=11;this.comp=3;this.st=[0,0,0,0];this.pos=0;this.dir=1;this.wait=.6;this.fail=-1},
+  geo(){const pad=Math.max(24,W*.06),w=(W-2*pad)/4,y=H/2;return[0,1,2,3].map(i=>({x:pad+w*i+w/2,y,w:Math.min(w-14,130)}))},
+  labels(){return es()?['cargo','reserva','SPEI','aviso']:['debit','reserve','SPEI','notify']},
+  step(dt){const S=this.geo();if(msgs.length)return;this.wait-=dt;if(this.wait>0)return;this.wait=.35;
+    if(this.dir===1){if(this.pos===4){this.ok++;this.reset();return}
+      const i=this.pos,from=i?S[i-1]:{x:S[0].x-S[0].w,y:S[0].y};
+      send(from,S[i],O,null,1.6,()=>{if(i===2&&this.fail<0&&Math.random()<.4){this.st[i]=3;this.fail=i;this.dir=-1;this.pos=i-1}else{this.st[i]=1;this.pos++}})}
+    else{if(this.pos<0){this.comp++;this.reset();return}const i=this.pos;send(S[i+1],S[i],RED,'↺',1.4,()=>{this.st[i]=2;this.pos--})}},
+  reset(){this.wait=1.1;setTimeout(()=>{this.st=[0,0,0,0];this.pos=0;this.dir=1;this.fail=-1},900)},
+  draw(){const S=this.geo(),L=this.labels();for(let i=0;i<3;i++)line(S[i],S[i+1],'#3a3b42',[3,5]);
+    S.forEach((p,i)=>{const s=this.st[i],h=46;g.beginPath();g.roundRect(p.x-p.w/2,p.y-h/2,p.w,h,6);g.fillStyle=s===1?O:'#2a2b30';g.fill();g.lineWidth=1.5;g.strokeStyle=s===3?RED:s===2?MUT:s===1?O:INK;g.setLineDash(s===2?[4,4]:[]);g.stroke();g.setLineDash([]);
+      txt(L[i],p.x,p.y+4,s===1?'#141518':s===3?RED:s===2?MUT:INK);txt(s===2?(es()?'compensado':'undone'):s===3?(es()?'falló':'failed'):'',p.x,p.y+44,s===3?RED:MUT)})},
+  name(){return es()?'saga · transferencia con compensación':'saga · transfer with compensation'},
+  met(){return this.ok+' ok · '+this.comp+(es()?' comp.':' undone')}};
+
+const AG={n:5,init(){this.acts=0;this.rev=0;this.st=[0,0,0];this.permit=1;this.cool=.6;this.k=0;this.busy=false},
+  geo(){const y=H/2+4,dy=Math.min(H*.25,84);return{U:{x:Math.max(34,W*.12),y},A:{x:W*.44,y},S:[0,1,2].map(i=>({x:W-Math.max(52,W*.17),y:y+(i-1)*dy}))}},
+  labels(){return es()?['banco','tienda','agenda']:['bank','shop','calendar']},
+  step(dt){const{U,A,S}=this.geo();if(this.busy)return;this.cool-=dt;if(this.cool>0)return;this.busy=true;
+    if(!this.permit){send(U,A,O,es()?'permiso':'permit',.9,()=>{this.permit=1;this.busy=false;this.cool=.5});return}
+    const i=this.k%3,bad=++this.k%6===0;
+    send(A,S[i],bad?RED:O,bad?'×':'✓ ?',1,()=>{if(bad){this.st[i]=2;this.rev++;send(S[i],A,RED,es()?'revocado':'revoked',1,()=>{this.permit=0;this.st[i]=0;this.busy=false;this.cool=.7})}
+      else{this.st[i]=1;this.acts++;send(S[i],A,INK,'ok',1.4,()=>{this.st[i]=0;this.busy=false;this.cool=.3})}})},
+  draw(){const{U,A,S}=this.geo(),L=this.labels();line(U,A,'#3a3b42',[3,5]);S.forEach(p=>line(A,p,'#3a3b42',[3,5]));
+    g.setLineDash([2,5]);circ(U.x,U.y,22,null,O);g.setLineDash([]);circ(U.x,U.y,15,'#2a2b30',INK);txt('?',U.x,U.y+4);txt(es()?'usuario':'user',U.x,U.y+42,MUT);
+    g.fillStyle='#2a2b30';g.strokeStyle=this.permit?O:MUT;g.lineWidth=1.5;g.setLineDash(this.permit?[]:[4,4]);g.beginPath();g.roundRect(A.x-34,A.y-17,68,34,6);g.fill();g.stroke();g.setLineDash([]);
+    txt(es()?'agente':'agent',A.x,A.y+4);if(this.permit){g.fillStyle=O;g.fillRect(A.x+26,A.y-23,10,10)}txt(this.permit?(es()?'permiso acotado':'scoped permit'):(es()?'sin permiso':'no permit'),A.x,A.y+36,this.permit?O:MUT);
+    S.forEach((p,i)=>{const s=this.st[i],w=Math.min(84,W*.2);g.beginPath();g.roundRect(p.x-w/2,p.y-15,w,30,6);g.fillStyle=s===1?O:'#2a2b30';g.fill();g.lineWidth=1.5;g.strokeStyle=s===2?RED:s===1?O:INK;g.stroke();txt(L[i],p.x,p.y+4,s===1?'#141518':s===2?RED:INK)})},
+  name(){return es()?'agente delegado · usuario anónimo':'delegated agent · anonymous user'},
+  met(){return this.acts+' ok · '+this.rev+(es()?' revocados':' revoked')+(es()?' · expuestos 0':' · revealed 0')}};
+
+const FAB={n:3,init(){this.q=[41,42,43];this.next=44;this.ag=[null,null,null];this.prog=[0,0,0];this.prs=0;this.rv=0;this.cool=.3},
+  geo(){const y=H/2+4,dy=Math.min(H*.25,82);return{I:{x:Math.max(44,W*.14),y},A:[0,1,2].map(i=>({x:W*.5,y:y+(i-1)*dy})),R:{x:W-Math.max(48,W*.15),y}}},
+  step(dt){const{I,A,R}=this.geo();this.cool-=dt;
+    if(this.cool<=0){const f=this.ag.indexOf(null);if(f>=0){const n=this.q.shift();this.q.push(this.next++);this.ag[f]=-1;send(I,A[f],INK,'#'+n,1.3,()=>{this.ag[f]=n;this.prog[f]=0});this.cool=.6}}
+    this.ag.forEach((n,i)=>{if(n>0){this.prog[i]+=dt*(.32+.09*i);if(this.prog[i]>=1){this.ag[i]=-2;const bad=Math.random()<.22;
+      send(A[i],R,O,'PR',1.2,()=>{if(bad){this.rv++;send(R,A[i],RED,'↺',1.3,()=>{this.ag[i]=n;this.prog[i]=.45})}else{this.prs++;this.ag[i]=null}})}}})},
+  draw(){const{I,A,R}=this.geo();A.forEach(a=>{line(I,a,'#3a3b42',[3,5]);line(a,R,'#3a3b42',[3,5])});
+    for(let k=2;k>=0;k--){g.fillStyle='#2a2b30';g.strokeStyle=k?'#4a4b52':INK;g.lineWidth=1.5;g.beginPath();g.roundRect(I.x-30+k*4,I.y-18-k*4,60,36,5);g.fill();g.stroke()}
+    txt('#'+this.q[0],I.x,I.y+4);txt('issues',I.x,I.y+38,MUT);
+    A.forEach((a,i)=>{const n=this.ag[i],w=Math.min(96,W*.22);g.fillStyle='#2a2b30';g.strokeStyle=n>0?O:'#4a4b52';g.lineWidth=1.5;g.beginPath();g.roundRect(a.x-w/2,a.y-16,w,32,6);g.fill();g.stroke();
+      if(n>0){g.fillStyle=O;g.fillRect(a.x-w/2+6,a.y+9,(w-12)*Math.min(1,this.prog[i]),3)}
+      txt(n>0?(es()?'agente':'agent')+' #'+n:(es()?'agente':'agent')+' '+(i+1),a.x,a.y+3,n>0?INK:MUT)});
+    g.fillStyle='#2a2b30';g.strokeStyle=INK;g.lineWidth=1.5;g.beginPath();g.roundRect(R.x-36,R.y-18,72,36,6);g.fill();g.stroke();txt(es()?'revisión':'review',R.x,R.y+4);txt(es()?'humano + CI':'human + CI',R.x,R.y+38,MUT)},
+  name(){return es()?'J3L · fábrica de agentes':'J3L · agent factory'},
+  met(){return this.prs+' PRs · '+this.rv+(es()?' devueltos':' sent back')}};
+
+const M=[AG,FL,FAB,RAFT,SAGA];let mi=0,age=0,fade=1;
+const dots=$('s-dots');
+dots.innerHTML=M.map((_,i)=>`<button aria-label="Simulation ${i+1}" aria-pressed="${i===0}"></button>`).join('');
+const pick=i=>{mi=i;age=0;fade=0;msgs=[];M[mi].init();[...dots.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===mi));$('s-n').textContent='n = '+M[mi].n};
+[...dots.children].forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
+const hud=()=>{$('s-title').textContent=es()?'Simulando…':'Simulating…';$('s-name').textContent=M[mi].name();$('s-met').textContent=M[mi].met()};
+const frame=dt=>{age+=dt;fade=Math.min(1,fade+dt*2);if(age>11)pick((mi+1)%M.length);M[mi].step(dt);flyMsgs(dt);
+  g.clearRect(0,0,W,H);g.globalAlpha=fade;M[mi].draw();drawMsgs();g.globalAlpha=1;hud()};
+const ro=new ResizeObserver(()=>{fit();if(still){msgs=[];frame(0)}});ro.observe(cv);
+fit();pick(0);
+let prev=performance.now();
+const loop=now=>{frame(Math.min(.05,(now-prev)/1000));prev=now;requestAnimationFrame(loop)};
+if(still){for(let k=0;k<40;k++)frame(.05)}else requestAnimationFrame(loop);
+
+const setLang=l=>{root.dataset.lang=l;root.lang=l;$('l-en').setAttribute('aria-pressed',l==='en');$('l-es').setAttribute('aria-pressed',l==='es');try{localStorage.setItem('lang',l)}catch(e){}showRot();hud();if(still)frame(0)};
+$('l-en').addEventListener('click',()=>setLang('en'));$('l-es').addEventListener('click',()=>setLang('es'));
+let saved='en';try{saved=localStorage.getItem('lang')||(navigator.language||'en').slice(0,2)}catch(e){}
+setLang(saved==='es'?'es':'en');
+}
+</script>
 </body>
-
 </html>
